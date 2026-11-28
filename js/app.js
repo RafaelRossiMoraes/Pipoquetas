@@ -162,8 +162,33 @@ $(function () {
     $sidebarOverlay.toggleClass("active");
   }
 
+  // Botão de fechar da gaveta mobile (o CSS só o exibe em telas pequenas).
+  if ($sidebar.length && !$sidebar.children(".sidebar-close").length) {
+    $sidebar.prepend(
+      '<button type="button" class="sidebar-close" aria-label="Fechar menu">' +
+        '<i class="fa-solid fa-xmark"></i></button>',
+    );
+  }
+  $sidebar.find(".sidebar-close").on("click", toggleSidebar);
+
   $dropbtn.on("click", toggleSidebar);
   $sidebarOverlay.on("click", toggleSidebar);
+
+  // Esc fecha a gaveta.
+  $(document).on("keydown", function (e) {
+    if (e.key === "Escape" || e.key === "Esc") {
+      $sidebar.removeClass("expanded");
+      $sidebarOverlay.removeClass("active");
+    }
+  });
+
+  // Ao voltar para o desktop, garante que a gaveta/overlay não fiquem presos.
+  $(window).on("resize", function () {
+    if (window.innerWidth > 900) {
+      $sidebar.removeClass("expanded");
+      $sidebarOverlay.removeClass("active");
+    }
+  });
 
   // ---------- Dropdown do avatar ----------
   var $avatarBtn = $("#avatarBtn");

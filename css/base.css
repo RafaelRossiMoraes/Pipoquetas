@@ -141,6 +141,9 @@ body::before {
 
 .content {
     flex: 1;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
     padding: 20px 40px;
     overflow-y: auto;
 }
@@ -197,6 +200,23 @@ body::before {
 
 .sidebar.expanded a span {
     display: inline;
+}
+
+/* Botão de fechar injetado pelo js/app.js — visível apenas na gaveta mobile */
+.sidebar-close {
+    display: none;
+    align-self: flex-end;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 1.25rem;
+    line-height: 1;
+    padding: 2px 14px 8px;
+    cursor: pointer;
+}
+
+.sidebar-close:hover {
+    color: #ffb3b3;
 }
 
 /* ---------- Menu lateral para usuário deslogado (1ª imagem de referência) ---------- */
@@ -353,6 +373,7 @@ body.convidado [data-so-logado] {
 
 .settings-content {
     flex: 1;
+    min-height: 0;
     display: flex;
     flex-direction: column;
 }
@@ -828,3 +849,432 @@ body:not(.auth-pronto) .header-right { visibility: hidden; }
 }
 .btn-guest-entrar { background: #ffffff; color: #a8252a; }
 .btn-guest-cadastrar { background: #a8252a; color: #ffffff; margin-left: 8px; }
+
+/* ==========================================================
+   RESPONSIVIDADE — ESTRUTURA COMPARTILHADA
+   Notebooks/laptops: <= 1440px
+   Telas médias: <= 1300px
+   Tablets: <= 1100px / <= 900px
+   Celulares: <= 600px
+   ========================================================== */
+
+/* ---------- Notebooks e laptops ---------- */
+@media (max-width: 1440px) {
+    .header {
+        padding-left: 16px;
+        padding-right: 24px;
+    }
+
+    .content {
+        padding: 18px 28px;
+    }
+
+    .settings-container {
+        width: min(860px, 72vw);
+    }
+
+    .settings-sidebar {
+        width: 180px;
+        padding: 24px 12px;
+    }
+
+    .settings-body {
+        padding: 24px;
+        gap: 28px;
+    }
+
+    .user-dropdown {
+        max-width: calc(100vw - 32px);
+    }
+}
+
+/* ---------- Telas médias: evita sobreposição logo x busca ---------- */
+@media (max-width: 1300px) {
+    .header-left {
+        flex-shrink: 0;
+        gap: 14px;
+    }
+
+    .logo {
+        flex-shrink: 0;
+    }
+
+    .search-bar {
+        position: static;
+        transform: none;
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: none;
+        margin: 0 16px;
+    }
+}
+
+/* ---------- Tablets em paisagem / laptops pequenos ---------- */
+@media (max-width: 1100px) {
+    .content {
+        padding: 16px 22px;
+    }
+
+    .settings-container {
+        width: min(820px, 88vw);
+        height: min(600px, 78vh);
+    }
+
+    .settings-sidebar {
+        width: 160px;
+    }
+
+    .settings-body {
+        gap: 20px;
+    }
+}
+
+/* ---------- Tablets: menu lateral vira gaveta ---------- */
+@media (max-width: 900px) {
+    .header {
+        height: 64px;
+        padding: 0 16px;
+    }
+
+    .header-left {
+        gap: 14px;
+    }
+
+    .logo {
+        top: 0;
+        font-size: 1.35rem;
+    }
+
+    .logo a {
+        font-size: inherit;
+    }
+
+    .menu-btn {
+        font-size: 21px;
+        padding: 4px;
+    }
+
+    .search-bar {
+        position: static;
+        transform: none;
+        width: auto;
+        flex: 1 1 auto;
+        min-width: 0;
+        max-width: none;
+        height: 38px;
+        margin: 0 16px;
+    }
+
+    .header-right {
+        flex-shrink: 0;
+    }
+
+    .user-avatar {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+
+    .btn-guest {
+        padding: 6px 12px;
+        font-size: 0.82rem;
+    }
+
+    .btn-guest-cadastrar {
+        margin-left: 6px;
+    }
+
+    .main-container {
+        display: block;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 64px;
+        left: 0;
+        height: calc(100dvh - 64px);
+        width: min(280px, 84vw);
+        padding: 12px 0 24px;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .sidebar.expanded {
+        width: min(280px, 84vw);
+        transform: translateX(0);
+    }
+
+    .sidebar a {
+        padding: 0 18px;
+    }
+
+    .sidebar a span {
+        display: inline;
+    }
+
+    .sidebar-cta {
+        margin-top: 24px;
+        margin-bottom: 24px;
+    }
+
+    .sidebar-cta .cta-titulo,
+    .sidebar-cta .cta-subtitulo {
+        font-size: 1.25rem;
+    }
+
+    .sidebar-close {
+        display: block;
+    }
+
+    .overlay {
+        top: 64px;
+        height: calc(100dvh - 64px);
+    }
+
+    .content {
+        padding: 16px 18px 28px;
+    }
+
+    .user-dropdown {
+        top: 68px;
+        right: 12px;
+        width: min(320px, calc(100vw - 24px));
+        max-height: calc(100dvh - 84px);
+        overflow-y: auto;
+    }
+
+    .dropdown-header span {
+        font-size: 1.05rem;
+    }
+
+    /* Modal de configurações ocupa quase toda a tela */
+    .settings-overlay {
+        padding: 12px;
+    }
+
+    .settings-container {
+        width: 100%;
+        max-width: 720px;
+        height: min(88dvh, 720px);
+        flex-direction: column;
+        border-radius: 14px;
+    }
+
+    .settings-sidebar {
+        width: 100%;
+        flex-direction: row;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 10px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        overflow-x: auto;
+        scrollbar-width: none;
+        flex-shrink: 0;
+    }
+
+    .settings-sidebar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .settings-tab {
+        font-size: 0.85rem;
+        padding: 8px 12px;
+        white-space: nowrap;
+        border-radius: 14px;
+    }
+
+    .settings-tab.btn-sair {
+        margin-top: 0;
+        margin-left: auto;
+    }
+
+    .settings-content {
+        min-height: 0;
+        flex: 1;
+    }
+
+    .settings-header {
+        padding: 12px 18px;
+    }
+
+    .settings-header h2 {
+        font-size: 1.25rem;
+    }
+
+    .settings-body {
+        padding: 16px 18px;
+        gap: 16px;
+        overflow-y: auto;
+    }
+
+    .settings-panel.active {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .settings-historico {
+        max-height: none;
+    }
+
+    .info-group {
+        flex-wrap: wrap;
+        gap: 4px 10px;
+    }
+
+    .info-group label {
+        min-width: 120px;
+    }
+
+    .site-footer {
+        padding: 24px 18px;
+        gap: 22px;
+    }
+
+    .footer-logo {
+        padding-right: 0;
+        max-width: 220px;
+    }
+
+    .footer-2DSB {
+        width: 72px;
+        margin-bottom: 0;
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+    .header {
+        height: auto;
+        min-height: 60px;
+        padding: 8px 12px;
+        flex-wrap: wrap;
+        row-gap: 8px;
+    }
+
+    .header-left {
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 1.05rem;
+    }
+
+    .menu-btn {
+        font-size: 19px;
+    }
+
+    .header-right {
+        margin-left: auto;
+    }
+
+    .user-avatar {
+        width: 36px;
+        height: 36px;
+    }
+
+    .btn-guest {
+        padding: 5px 9px;
+        font-size: 0.74rem;
+    }
+
+    .search-bar {
+        order: 3;
+        flex: 1 0 100%;
+        width: 100%;
+        height: 36px;
+        margin: 0;
+    }
+
+    /* Evita o zoom automático dos navegadores móveis ao focar a busca */
+    .search-bar input {
+        font-size: 16px;
+    }
+
+    /* O cabeçalho tem duas linhas: a gaveta cobre a tela inteira */
+    .sidebar {
+        top: 0;
+        height: 100dvh;
+        padding-top: 18px;
+    }
+
+    .overlay {
+        top: 0;
+        height: 100dvh;
+    }
+
+    .content {
+        padding: 14px 14px 24px;
+    }
+
+    .user-dropdown {
+        top: 62px;
+        right: 8px;
+        width: calc(100vw - 16px);
+    }
+
+    .dropdown-header {
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+    }
+
+    .settings-overlay {
+        padding: 0;
+    }
+
+    .settings-container {
+        max-width: none;
+        height: 100dvh;
+        border-radius: 0;
+        border: none;
+    }
+
+    .settings-header {
+        padding: 10px 14px;
+    }
+
+    .settings-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .settings-body {
+        padding: 14px;
+    }
+
+    .info-group {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+    }
+
+    .info-group label {
+        min-width: 0;
+    }
+
+    .settings-avaliacao-capa img {
+        width: 48px;
+        height: 68px;
+    }
+
+    .site-footer {
+        grid-template-columns: 1fr;
+        padding: 22px 14px;
+        gap: 18px;
+    }
+
+    .footer-team-body {
+        gap: 18px;
+    }
+
+    .footer-2DSB {
+        width: 64px;
+    }
+
+    .footer-col {
+        gap: 6px;
+    }
+}

@@ -314,3 +314,128 @@
     padding: 40px 20px;
     grid-column: 1 / -1;
 }
+
+/* ==========================================================
+   RESPONSIVIDADE — EXPLORE
+   ========================================================== */
+
+/* ---------- Notebooks e laptops ---------- */
+@media (max-width: 1440px) {
+    .filters-sidebar {
+        width: 250px;
+    }
+
+    .card-media {
+        height: 110px;
+    }
+}
+
+/* ---------- Tablets em paisagem / laptops pequenos ---------- */
+@media (max-width: 1100px) {
+    .filters-sidebar {
+        width: 230px;
+    }
+
+    .movies-grid {
+        gap: 10px;
+    }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 900px) {
+    .explore-container {
+        height: auto;
+        min-height: calc(100dvh - 64px);
+    }
+
+    .explore-layout {
+        gap: 18px;
+    }
+
+    /* No mobile os filtros aparecem antes da grade de filmes */
+    .filters-sidebar {
+        width: 100%;
+        order: -1;
+    }
+
+    .filter-box {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px 16px;
+    }
+
+    .filter-group {
+        padding: 4px;
+    }
+
+    .filter-group label {
+        font-size: 0.95rem;
+    }
+
+    .card-media {
+        height: 140px;
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+    .explore-layout {
+        gap: 14px;
+    }
+
+    .filter-header {
+        padding: 12px;
+        border-radius: 14px;
+    }
+
+    .filter-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .filter-header p {
+        font-size: 0.55rem;
+    }
+
+    .filter-box {
+        grid-template-columns: 1fr;
+        padding: 14px 12px;
+        border-radius: 14px;
+    }
+
+    .filter-group label {
+        font-size: 0.9rem;
+    }
+
+    .card-media {
+        height: 120px;
+    }
+
+    .card-content {
+        padding: 8px;
+    }
+
+    .movie-title {
+        font-size: 0.8rem;
+        margin-bottom: 6px;
+    }
+
+    .movie-description {
+        font-size: 0.64rem;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    .age-badge {
+        font-size: 0.68rem;
+        padding: 2px 8px;
+    }
+
+    .card-actions {
+        padding: 6px 0;
+    }
+
+    .card-actions button {
+        font-size: 1rem;
+        padding: 4px 0;
+    }
+}

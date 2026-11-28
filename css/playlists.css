@@ -338,7 +338,7 @@ body.pagina-playlist {
 
 .pl-cards {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 26px;
 }
 
@@ -772,5 +772,182 @@ body.pagina-playlist {
 
     .pl-modal-erro {
         padding-left: 0;
+    }
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — FAVORITOS / LISTA / PLAYLISTS
+   ========================================================== */
+
+/* ---------- Notebooks e laptops ---------- */
+@media (max-width: 1440px) {
+    .pl-ident {
+        padding: 40px 20px 32px;
+    }
+
+    .pl-ident-titulo {
+        font-size: 2.3rem;
+    }
+
+    .pl-item-titulo {
+        font-size: 1.6rem;
+    }
+
+    .pl-item-img {
+        width: 210px;
+    }
+}
+
+/* ---------- Tablets (acima do ponto em que a página vira uma coluna) ---------- */
+@media (min-width: 821px) and (max-width: 900px) {
+    .pl-ident-titulo {
+        font-size: 2rem;
+    }
+
+    .pl-ident-icone {
+        font-size: 5rem;
+    }
+
+    .pl-item-titulo {
+        font-size: 1.45rem;
+    }
+
+    .pl-item-img {
+        width: 190px;
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+    .pl-biblioteca {
+        padding-bottom: 26px;
+    }
+
+    .pl-biblioteca-top {
+        margin-bottom: 18px;
+        gap: 12px;
+    }
+
+    .pl-biblioteca-top h1 {
+        font-size: 1.7rem;
+    }
+
+    .btn-criar-playlist {
+        font-size: 0.9rem;
+        padding: 7px 14px;
+        gap: 8px;
+    }
+
+    .pl-cards {
+        gap: 16px;
+    }
+
+    .pl-card-nome {
+        font-size: 1.2rem;
+    }
+
+    .pl-card-desc {
+        font-size: 0.85rem;
+    }
+
+    .pl-ident {
+        padding: 20px 10px 24px;
+        gap: 12px;
+    }
+
+    .pl-ident-titulo {
+        font-size: 1.7rem;
+        max-width: 100%;
+    }
+
+    .pl-ident-icone {
+        font-size: 3.8rem;
+    }
+
+    .pl-ident-desc {
+        font-size: 0.95rem;
+        max-width: 100%;
+    }
+
+    .pl-lista {
+        padding: 18px 0;
+        gap: 20px;
+    }
+
+    .pl-lista-filmes {
+        gap: 20px;
+    }
+
+    .pl-item {
+        padding-bottom: 18px;
+        gap: 14px;
+    }
+
+    .pl-item-head {
+        gap: 8px;
+    }
+
+    .pl-item-titulo {
+        font-size: 1.2rem;
+    }
+
+    .pl-item-meta {
+        font-size: 0.82rem;
+        gap: 8px;
+    }
+
+    .pl-item-dado {
+        font-size: 0.82rem;
+    }
+
+    .pl-item-img img {
+        height: 160px;
+    }
+
+    .pl-item-rodape {
+        gap: 10px;
+    }
+
+    .pl-item-tags span {
+        font-size: 0.65rem;
+        padding: 3px 9px;
+    }
+
+    .pl-item-plataforma {
+        font-size: 0.85rem;
+    }
+
+    .pl-acoes-playlist {
+        gap: 8px;
+    }
+
+    .pl-acoes-playlist .pl-btn-sec {
+        font-size: 0.82rem;
+    }
+
+    .pl-modal {
+        padding: 20px 16px;
+    }
+
+    .pl-modal-titulo {
+        font-size: 1.25rem;
+    }
+
+    .pl-modal-campo label {
+        font-size: 1.1rem;
+    }
+
+    .pl-modal-acoes {
+        flex-wrap: wrap;
+        justify-content: stretch;
+    }
+
+    .pl-modal-acoes>* {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .notif-pagina h1 {
+        font-size: 1.6rem;
     }
 }

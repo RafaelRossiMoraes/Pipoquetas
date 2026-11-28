@@ -445,3 +445,236 @@
     box-shadow: 0 0 15px rgba(73, 33, 6, 0.5);
 }
 
+/* ==========================================================
+   RESPONSIVIDADE — HOME / ASSINATURA
+   ========================================================== */
+
+/* ---------- Notebooks e laptops ---------- */
+@media (max-width: 1440px) {
+    .hero-banner.slideshow-container {
+        height: 320px;
+    }
+
+    .section-header {
+        height: 84px;
+    }
+
+    .section-header h2,
+    .section-title {
+        font-size: 2.4rem;
+    }
+
+    .cat-btn {
+        font-size: 1.05rem;
+        height: 50px;
+    }
+
+    .plans-grid {
+        height: auto;
+    }
+
+    .plan-price {
+        font-size: 2.6rem;
+    }
+
+    .plan-features li {
+        font-size: 1.3rem;
+    }
+}
+
+/* ---------- Tablets em paisagem / laptops pequenos ---------- */
+@media (max-width: 1100px) {
+    .hero-banner.slideshow-container {
+        height: 280px;
+    }
+
+    .cat-btn {
+        width: auto;
+        min-width: 110px;
+        padding: 8px 16px;
+    }
+
+    .movie-card {
+        min-width: 23%;
+    }
+
+    .platform-badge {
+        min-width: 0;
+        flex: 1 1 calc(33.333% - 16px);
+        height: 64px;
+        font-size: 1.15rem;
+    }
+
+    .plan-card {
+        flex: 0 0 32%;
+        padding: 20px 16px;
+    }
+
+    .plan-price {
+        font-size: 2.3rem;
+    }
+
+    .plan-features li {
+        font-size: 1.05rem;
+    }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 900px) {
+    .hero-banner.slideshow-container {
+        height: 240px;
+    }
+
+    .categories-wrapper {
+        margin: 14px 0;
+    }
+
+    .cat-btn {
+        min-width: 100px;
+        height: 44px;
+        font-size: 0.92rem;
+    }
+
+    .section-header {
+        height: auto;
+        margin: 14px 0 10px;
+    }
+
+    .section-header h2,
+    .section-title {
+        font-size: 1.9rem;
+    }
+
+    .ass {
+        margin-bottom: 24px;
+    }
+
+    .movie-card {
+        min-width: 31%;
+    }
+
+    /* Em telas de toque não existe hover: o título fica sempre visível */
+    .movie-card .card-overlay {
+        opacity: 1;
+        background: linear-gradient(to top,
+                rgba(0, 0, 0, 0.92) 0%,
+                rgba(0, 0, 0, 0.15) 45%,
+                transparent 72%);
+        justify-content: flex-end;
+        padding: 10px;
+    }
+
+    .movie-card .card-overlay .tags {
+        display: none;
+    }
+
+    .movie-card .card-overlay h3 {
+        font-size: 0.95rem;
+    }
+
+    .movie-card .card-overlay .info {
+        font-size: 0.82rem;
+    }
+
+    .movie-card .card-overlay .info span:last-child {
+        font-size: 0.82rem;
+    }
+
+    .platforms-section,
+    .plans-section {
+        margin: 26px 0;
+    }
+
+    .platforms-row {
+        gap: 10px;
+    }
+
+    .platform-badge {
+        flex: 1 1 calc(33.333% - 10px);
+        height: 54px;
+        font-size: 1rem;
+        padding: 0 10px;
+    }
+
+    .plans-grid {
+        gap: 16px;
+    }
+
+    .plan-card {
+        flex: 0 0 46%;
+    }
+}
+
+/* ---------- Celulares grandes / tablets retrato ---------- */
+@media (max-width: 700px) {
+    .plans-grid {
+        flex-direction: column;
+        overflow: visible;
+    }
+
+    .plan-card {
+        flex: 1 1 auto;
+        width: 100%;
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+    .hero-banner.slideshow-container {
+        height: 190px;
+    }
+
+    .section-header h2,
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .carousel-arrows button {
+        font-size: 1.1rem;
+        margin-left: 4px;
+    }
+
+    .movies-grid {
+        gap: 10px;
+    }
+
+    .movie-card {
+        min-width: 44%;
+    }
+
+    .cat-btn {
+        min-width: 88px;
+        height: 40px;
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+
+    .platform-badge {
+        flex: 1 1 calc(50% - 8px);
+        height: 46px;
+        font-size: 0.88rem;
+    }
+
+    .plans-grid {
+        gap: 14px;
+    }
+
+    .plan-price {
+        font-size: 2.2rem;
+        margin-bottom: 14px;
+    }
+
+    .plan-features {
+        gap: 8px;
+    }
+
+    .plan-features li {
+        font-size: 0.95rem;
+    }
+
+    .plan-badge {
+        top: 12px;
+        right: 12px;
+    }
+}
+

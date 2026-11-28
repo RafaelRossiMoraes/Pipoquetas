@@ -212,3 +212,97 @@ header {
 }
 
 .rodape-convidado { margin-top: 12px; }
+
+/* Texto de ajuda do login (existia no HTML sem estilo) */
+.login-ajuda {
+    color: #cfcfcf;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    text-align: center;
+    margin-bottom: 22px;
+}
+
+/* ==========================================================
+   RESPONSIVIDADE — LOGIN / CADASTRO
+   ========================================================== */
+
+/* ---------- Notebooks e laptops ---------- */
+@media (max-width: 1440px) {
+    .login-card {
+        padding: 34px 28px;
+    }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 900px) {
+    .login-container {
+        padding: 18px;
+    }
+
+    .login-card {
+        padding: 30px 24px;
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+    body {
+        min-height: 100dvh;
+    }
+
+    .login-container {
+        padding: 12px;
+        align-items: flex-start;
+    }
+
+    .login-card {
+        width: 100%;
+        padding: 24px 18px;
+        border-radius: 12px;
+    }
+
+    .login-card>img {
+        width: min(100%, 300px);
+        max-height: 170px;
+        margin-bottom: 20px;
+    }
+
+    .login-ajuda {
+        font-size: 0.8rem;
+        margin-bottom: 18px;
+    }
+
+    .login-title {
+        font-size: 1.5rem;
+        margin-bottom: 22px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    /* 16px evita o zoom automático dos navegadores móveis */
+    .form-input {
+        font-size: 16px;
+        padding: 11px 38px 11px 14px;
+    }
+
+    .perfil-tabs {
+        margin: 16px 0 20px;
+        gap: 4px;
+    }
+
+    .perfil-tab {
+        font-size: 0.82rem;
+        padding: 8px 4px;
+    }
+
+    .login-footer {
+        margin-top: 20px;
+        font-size: 0.85rem;
+    }
+
+    .codigo-demo {
+        font-size: 0.82rem;
+    }
+}

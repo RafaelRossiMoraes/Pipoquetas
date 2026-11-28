@@ -538,3 +538,218 @@
 .btn-primary:hover {
     filter: brightness(1.2);
 }
+
+/* ==========================================================
+   RESPONSIVIDADE — PÁGINA DO FILME
+   ========================================================== */
+
+/* ---------- Notebooks e laptops ---------- */
+@media (max-width: 1440px) {
+    .movie-title {
+        font-size: 2.4rem;
+    }
+
+    .score-value {
+        font-size: 5rem;
+    }
+
+    .score-card>i {
+        font-size: 5.5rem;
+    }
+
+    .related-item h4 {
+        font-size: 1.15rem;
+    }
+
+    .related-item p {
+        font-size: 1.05rem;
+    }
+
+    .reviews-title {
+        font-size: 2.3rem;
+    }
+}
+
+/* ---------- Tablets em paisagem / laptops pequenos ---------- */
+@media (max-width: 1100px) {
+    .movie-page {
+        gap: 20px;
+    }
+
+    .movie-title {
+        font-size: 2.1rem;
+    }
+
+    .score-value {
+        font-size: 4.5rem;
+    }
+
+    .score-card>i {
+        font-size: 5rem;
+    }
+
+    .related-item h4 {
+        font-size: 1.05rem;
+    }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 900px) {
+    .movie-title {
+        font-size: 1.9rem;
+    }
+
+    .movie-meta {
+        flex-wrap: wrap;
+        gap: 10px 14px;
+    }
+
+    .movie-genres a {
+        font-size: 0.95rem;
+    }
+
+    .score-value {
+        font-size: 4.2rem;
+    }
+
+    .score-card>i {
+        font-size: 4.6rem;
+    }
+
+    .related-card h3 {
+        font-size: 1.5rem;
+    }
+
+    .watch-card h3,
+    .cast-card h3 {
+        font-size: 1.25rem;
+    }
+
+    .reviews-title {
+        font-size: 1.9rem;
+    }
+
+    .review-text {
+        margin-left: 0;
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 600px) {
+    .movie-page {
+        gap: 18px;
+    }
+
+    .movie-title {
+        font-size: 1.6rem;
+        margin-top: 16px;
+    }
+
+    .movie-meta {
+        font-size: 0.9rem;
+    }
+
+    .class-indicativa {
+        width: 26px;
+        height: 26px;
+    }
+
+    .meta-sep {
+        height: 16px;
+    }
+
+    .movie-genres {
+        gap: 6px;
+    }
+
+    .movie-genres a {
+        font-size: 0.82rem;
+        padding: 3px 9px;
+    }
+
+    .score-card {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .score-card>i {
+        font-size: 3.6rem;
+    }
+
+    .score-value {
+        font-size: 3.6rem;
+    }
+
+    .score-count {
+        font-size: 0.85rem;
+    }
+
+    .related-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .related-item img {
+        width: 56px;
+        height: 80px;
+    }
+
+    .related-item h4 {
+        font-size: 0.95rem;
+    }
+
+    .related-item p {
+        font-size: 0.85rem;
+    }
+
+    .cast-member {
+        padding: 10px 4px 6px;
+    }
+
+    .cast-member img {
+        width: 58px;
+        height: 78px;
+    }
+
+    .cast-member span {
+        font-size: 0.6rem;
+    }
+
+    .reviews {
+        margin: 26px 0 20px;
+    }
+
+    .reviews-title {
+        font-size: 1.6rem;
+        padding: 12px 16px 8px;
+    }
+
+    .review-card {
+        padding: 12px 16px 14px;
+    }
+
+    .review-text {
+        font-size: 0.9rem;
+    }
+
+    .watch-item {
+        height: auto;
+        min-height: 64px;
+        padding: 10px 14px;
+        gap: 12px;
+    }
+
+    .watch-name {
+        font-size: 0.95rem;
+    }
+
+    .watch-price {
+        width: auto;
+        font-size: 0.85rem;
+        padding: 7px 10px;
+    }
+
+    .review-form {
+        padding: 14px;
+    }
+}

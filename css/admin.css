@@ -394,3 +394,84 @@
         white-space: nowrap;
     }
 }
+
+/* ==========================================================
+   RESPONSIVIDADE — ADMIN / EMPRESA
+   ========================================================== */
+
+/* ---------- Notebooks e laptops ---------- */
+@media (max-width: 1440px) {
+    .admin-panel {
+        padding: 20px;
+    }
+
+    .form-container {
+        max-width: 600px;
+    }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 900px) {
+    .admin-panel-header {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .form-overlay {
+        padding: 14px;
+    }
+
+    .form-container {
+        width: 100%;
+        max-width: 560px;
+        max-height: 90dvh;
+        padding: 22px;
+    }
+}
+
+/* ---------- Celulares ---------- */
+@media (max-width: 640px) {
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+
+    .stat-card {
+        padding: 14px 16px;
+    }
+
+    .stat-card .stat-value {
+        font-size: 1.6rem;
+    }
+
+    .admin-panel {
+        padding: 16px 14px;
+        margin-bottom: 22px;
+    }
+
+    .admin-panel-header h2 {
+        font-size: 1.05rem;
+    }
+
+    .admin-table {
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .form-container {
+        padding: 18px 14px;
+        max-height: 92dvh;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .form-actions .btn-primary,
+    .form-actions .btn-secondary {
+        flex: 1 1 auto;
+    }
+
+    .upload-preview img {
+        max-width: 110px;
+        max-height: 160px;
+    }
+}
