@@ -29,10 +29,10 @@ $(function () {
 
   if ($categoriesContainer.length && $prevCatBtn.length && $nextCatBtn.length) {
     $nextCatBtn.on("click", function () {
-      $categoriesContainer.animate({ scrollLeft: $categoriesContainer.scrollLeft() + 250 }, 400);
+      $categoriesContainer.animate({ scrollLeft: $categoriesContainer.scrollLeft() + 250 }, 40);
     });
     $prevCatBtn.on("click", function () {
-      $categoriesContainer.animate({ scrollLeft: $categoriesContainer.scrollLeft() - 250 }, 400);
+      $categoriesContainer.animate({ scrollLeft: $categoriesContainer.scrollLeft() - 250 }, 40);
     });
     $categoriesContainer.on("scroll", updateCategoryButtons);
     $(window).on("resize", updateCategoryButtons);
@@ -80,15 +80,15 @@ $(function () {
 
   // ---------- Setas dos carrosséis ----------
   $.each([
-    ["prevMovieBtn", "moviesGrid", -300], ["nextMovieBtn", "moviesGrid", 300],
-    ["prevMovieBtn2", "moviesGrid2", -300], ["nextMovieBtn2", "moviesGrid2", 300]
+    ["prevMovieBtn", "moviesGrid", -500], ["nextMovieBtn", "moviesGrid", 500],
+    ["prevMovieBtn2", "moviesGrid2", -500], ["nextMovieBtn2", "moviesGrid2", 500]
   ], function (_, item) {
     var $btn = $("#" + item[0]);
     var $grid = $("#" + item[1]);
     var dx = item[2];
     if ($btn.length && $grid.length) {
       $btn.on("click", function () {
-        $grid.animate({ scrollLeft: $grid.scrollLeft() + dx }, 400);
+        $grid.animate({ scrollLeft: $grid.scrollLeft() + dx }, 40);
       });
     }
   });
